@@ -1,0 +1,86 @@
+<!-- Paste the style block into your existing head (or its CSS into your existing style block). Paste the section where you want it in main. -->
+<style>
+
+    /* Activity log */
+    .log-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .log-stat { display: flex; flex-direction: column; }
+    .log-stat strong { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; color: var(--accent, #35654f); letter-spacing: -.04em; }
+    .log-stat span { color: var(--muted, #59665f); font-size: .9rem; }
+    .log-bar { display: flex; height: 18px; border-radius: 6px; overflow: hidden; margin: 0 0 20px; }
+    .log-legend { display: grid; gap: 10px; }
+    .log-legend-row { display: grid; grid-template-columns: 12px minmax(0,1fr) 4em 3em; align-items: center; gap: 12px; font-size: .95rem; }
+    .log-legend-row strong, .log-legend-row .log-percent { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .log-swatch { width: 12px; height: 12px; border-radius: 3px; }
+    .log-percent, .log-note { color: var(--muted, #59665f); }
+    .log-note { font-size: .85rem; margin-top: 20px; }
+    .log-details { margin-top: 20px; background: var(--paper, white); border: 1px solid var(--line, #d7ded5); border-radius: 12px; }
+    .log-details summary { padding: 18px 22px; cursor: pointer; font-weight: 650; color: var(--accent, #35654f); }
+    .log-table-wrap { overflow-x: auto; padding: 0 16px 16px; }
+    .log-table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .82rem; line-height: 1.5; }
+    .log-table th, .log-table td { text-align: left; vertical-align: top; padding: 11px 9px; border-bottom: 1px solid var(--line, #d7ded5); }
+    .log-table thead th { background: var(--soft, #e6ede5); }
+    .log-table th:first-child, .log-table td:first-child { white-space: nowrap; }
+    .log-table th:nth-child(3), .log-table td:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; }
+    .log-table tfoot { font-weight: 750; }
+    @media (max-width: 600px) { .log-legend-row { gap: 8px; grid-template-columns: 10px minmax(0,1fr) 3em 3em; font-size: .82rem; } }
+
+</style>
+    <section id="activity-log" aria-labelledby="activity-log-title">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Activity log</p>
+        <h2 id="activity-log-title">Learning hours</h2>
+        <p>A summary of my documented language learning activities throughout the course.</p>
+      </div>
+      <div class="card">
+        <div class="log-stats">
+          <div class="log-stat"><strong>87 hours</strong><span>Total documented learning time</span></div>
+          <div class="log-stat"><strong>24</strong><span>Timed log entries</span></div>
+        </div>
+        <div class="log-bar" aria-hidden="true"><span style="width:52.87356%;background:#426b56"></span><span style="width:10.34483%;background:#a5bba0"></span><span style="width:12.64368%;background:#819b94"></span><span style="width:22.98851%;background:#c2af8d"></span><span style="width:1.14943%;background:#aaa9a1"></span></div>
+        <div class="log-legend">
+          <div class="log-legend-row"><span class="log-swatch" style="background:#426b56" aria-hidden="true"></span><span>Technical and scientific language</span><strong>46 h</strong><span class="log-percent">53%</span></div>
+          <div class="log-legend-row"><span class="log-swatch" style="background:#a5bba0" aria-hidden="true"></span><span>Everyday language and culture</span><strong>9 h</strong><span class="log-percent">10%</span></div>
+          <div class="log-legend-row"><span class="log-swatch" style="background:#819b94" aria-hidden="true"></span><span>Professional and academic communication</span><strong>11 h</strong><span class="log-percent">13%</span></div>
+          <div class="log-legend-row"><span class="log-swatch" style="background:#c2af8d" aria-hidden="true"></span><span>Oral and written productions</span><strong>20 h</strong><span class="log-percent">23%</span></div>
+          <div class="log-legend-row"><span class="log-swatch" style="background:#aaa9a1" aria-hidden="true"></span><span>Individual course meeting</span><strong>1 h</strong><span class="log-percent">1%</span></div>
+        </div>
+        <p class="log-note">The productions account for 9 hours of oral work and 11 hours of written work. Reading <em>The Programmer's Brain</em> accounts for 30 hours within the technical and scientific category.</p>
+        <p class="log-note">Additional informal activities were not timed and are not included in the total. Percentages are rounded.</p>
+      </div>
+      <details class="log-details">
+        <summary>View full activity log</summary>
+        <div class="log-table-wrap" tabindex="0" role="region" aria-label="Full activity log table">
+          <table class="log-table" aria-label="Language learning activity log">
+            <thead><tr><th scope="col">Date</th><th scope="col">Activity</th><th scope="col">Hours</th><th scope="col">Notes</th><th scope="col">Learning goal</th></tr></thead>
+            <tbody>
+              <tr><td>pre 25.9</td><td>Meetings at work actively discussing</td><td>5</td><td>Catching up colleagues that have been on vacation on my ongoing project</td><td>Spoken (present a clear message, accent familiarity)</td></tr>
+              <tr><td>pre 25.9</td><td>Technical research and documentation at work</td><td>7</td><td>Documenting decisions, how the app works etc</td><td>Written (not academic, but technical and difficult to be both clear and concise)</td></tr>
+              <tr><td>pre 25.9</td><td>Singing along to song lyrics</td><td>3</td><td>Way more than 2 hours, but perhaps 2 &quot;active hours&quot;</td><td>Spoken (more native accents in the songs, guess first then read lyrics)</td></tr>
+              <tr><td>29.9</td><td>Singing along to song lyrics</td><td>1</td><td>&quot;active hours&quot;</td><td>Spoken (more native accents in the songs, guess first then read lyrics)</td></tr>
+              <tr><td>29.9</td><td>reviewing others technical documentation at work</td><td>2</td><td>not scientific text, but technical and high level</td><td>Written (not academic, but technical and difficult to be both clear and concise)</td></tr>
+              <tr><td>30.9</td><td>Befriended an Italian, spoke for an hour after class</td><td>1</td><td>Kinda prominent accent, but I am used to a similar one from another friend</td><td>Spoken (accents)</td></tr>
+              <tr><td>02.10</td><td>Read <a href="https://learnscientificwriting.com/" target="_blank" rel="noopener">learnscientificwriting.com</a>, as recommended by my thesis advisor</td><td>2</td><td>Spot on for my goal of learning academic writing :)</td><td>Written</td></tr>
+              <tr><td>04.10</td><td>Read scientific articles (related to an argument with a friend, not thesis)</td><td>2</td><td>&mdash;</td><td>Written</td></tr>
+              <tr><td>06.10</td><td>After work with colleagues, discussed life</td><td>2</td><td>With an Indian and a Macedonian</td><td>Spoken (accents)</td></tr>
+              <tr><td>07.10</td><td>Technical documentation at work</td><td>2</td><td>&mdash;</td><td>Written</td></tr>
+              <tr><td>08.10</td><td>Meeting at work</td><td>3</td><td>Presenting my progress, discussing the internship overall, preparing handoff of project (second last day of internship)</td><td>Spoken (present a clear thought out message)</td></tr>
+              <tr><td>09.10</td><td>Coffee room discussions, last day of work</td><td>2</td><td>Sri Lankan, Vietnamese, American, Finnish and Macedonian accents</td><td>Spoken (accents)</td></tr>
+              <tr><td>10.10</td><td>Read scientific articles (related to an argument with a friend, not thesis)</td><td>1</td><td>&mdash;</td><td>Written (scientific)</td></tr>
+              <tr><td>12.10</td><td>Hung out with a friend all day, spoke about her masters thesis and potential future research</td><td>2</td><td>I&#x27;d say that for 2 hours we had a high level discussion</td><td>Spoken (present a clear message, scientific)</td></tr>
+              <tr><td>14.10</td><td>Discussed thesis work with a friend after class</td><td>1</td><td>Italian accent</td><td>Spoken (accents)</td></tr>
+              <tr><td>23.10</td><td>Individual meeting + prep + notes afterwards</td><td>1</td><td>&mdash;</td><td>Spoken (present a clear message, scientific)</td></tr>
+              <tr><td>25.10</td><td>Oral assignment planning</td><td>3</td><td>&mdash;</td><td>Spoken (present a clear message)</td></tr>
+              <tr><td>1.11</td><td>Written assignment planning</td><td>4</td><td>&mdash;</td><td>Written</td></tr>
+              <tr><td>1-25.11</td><td>Reading a book in english throughout the month</td><td>30</td><td>The Programmer&#x27;s Brain. Stumbled upon it for my thesis, used one chapter. Decided to read the whole book.</td><td>I&#x27;d say it was more pop-science than science overall but I think it supported writing</td></tr>
+              <tr><td>11.11</td><td>Written assignment draft</td><td>4</td><td>&mdash;</td><td>Written</td></tr>
+              <tr><td>22.11</td><td>Adjust written assignment according to feedback</td><td>2</td><td>&mdash;</td><td>Written</td></tr>
+              <tr><td>23.11</td><td>Oral assignment planning</td><td>3</td><td>&mdash;</td><td>Spoken (present a clear message)</td></tr>
+              <tr><td>24.11</td><td>Oral assignment recording</td><td>3</td><td>I left it too late and was exhausted these days, can&#x27;t say I am happy with how it turned out even though I did many takes</td><td>Spoken (present a clear message)</td></tr>
+              <tr><td>24.11</td><td>Finalize written assignment</td><td>1</td><td>&mdash;</td><td>Written</td></tr>
+              <tr><td>Throughout</td><td>Several more repeated activities such as discussions, singing/reading lyrics etc</td><td>&mdash;</td><td>Felt no need to record everything as the hours were met</td><td>&mdash;</td></tr>
+            </tbody>
+            <tfoot><tr><th colspan="2" scope="row">Total documented hours</th><td>87</td><td colspan="2"></td></tr></tfoot>
+          </table>
+        </div>
+      </details>
+    </section>
